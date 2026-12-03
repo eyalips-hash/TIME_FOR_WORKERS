@@ -1,46 +1,45 @@
 {
   "name": "TimeEntry",
-  "type": "object",
   "properties": {
-    "employee_email": {
-      "type": "string",
-      "description": "אימייל העובד (למנהלים - לבחירת עובד)"
+    "break_minutes": {
+      "default": 0,
+      "description": "\u05d4\u05e4\u05e1\u05e7\u05d4 \u05d1\u05d3\u05e7\u05d5\u05ea",
+      "type": "number"
     },
     "date": {
-      "type": "string",
+      "description": "\u05ea\u05d0\u05e8\u05d9\u05da \u05d4\u05e2\u05d1\u05d5\u05d3\u05d4",
       "format": "date",
-      "description": "תאריך העבודה"
+      "type": "string"
     },
-    "start_time": {
-      "type": "string",
-      "description": "שעת התחלה"
+    "employee_email": {
+      "description": "\u05d0\u05d9\u05de\u05d9\u05d9\u05dc \u05d4\u05e2\u05d5\u05d1\u05d3 (\u05dc\u05de\u05e0\u05d4\u05dc\u05d9\u05dd - \u05dc\u05d1\u05d7\u05d9\u05e8\u05ea \u05e2\u05d5\u05d1\u05d3)",
+      "type": "string"
     },
     "end_time": {
-      "type": "string",
-      "description": "שעת סיום"
-    },
-    "break_minutes": {
-      "type": "number",
-      "default": 0,
-      "description": "הפסקה בדקות"
+      "description": "\u05e9\u05e2\u05ea \u05e1\u05d9\u05d5\u05dd",
+      "type": "string"
     },
     "notes": {
-      "type": "string",
-      "description": "הערות"
+      "description": "\u05d4\u05e2\u05e8\u05d5\u05ea",
+      "type": "string"
+    },
+    "start_time": {
+      "description": "\u05e9\u05e2\u05ea \u05d4\u05ea\u05d7\u05dc\u05d4",
+      "type": "string"
     },
     "status": {
-      "type": "string",
+      "default": "pending",
+      "description": "\u05e1\u05d8\u05d8\u05d5\u05e1 \u05d0\u05d9\u05e9\u05d5\u05e8",
       "enum": [
         "pending",
         "approved",
         "rejected"
       ],
-      "default": "pending",
-      "description": "סטטוס אישור"
+      "type": "string"
     },
     "total_hours": {
-      "type": "number",
-      "description": "סה״כ שעות עבודה"
+      "description": "\u05e1\u05d4\u05f4\u05db \u05e9\u05e2\u05d5\u05ea \u05e2\u05d1\u05d5\u05d3\u05d4",
+      "type": "number"
     }
   },
   "required": [
@@ -55,15 +54,16 @@
         "role": "admin"
       }
     },
-    "update": {
-      "user_condition": {
-        "role": "admin"
-      }
-    },
     "delete": {
       "user_condition": {
         "role": "admin"
       }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
     }
-  }
+  },
+  "type": "object"
 }
