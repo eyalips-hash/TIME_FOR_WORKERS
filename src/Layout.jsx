@@ -24,7 +24,7 @@ export default function Layout({ children }) {
 
   const allNavigationItems = [
     { title: "לוח בקרה", url: createPageUrl("Dashboard"), icon: BarChart3, adminOnly: true },
-    { title: "דיווח חדש", url: createPageUrl("TimeEntry"), icon: Plus },
+    { title: "דיווח חדש", url: createPageUrl("TimeEntry"), icon: Plus, adminOnly: true },
     { title: "השעות שלי", url: createPageUrl("MyHours"), icon: Clock },
     { title: "הזנה מרובה", url: createPageUrl("BulkTimeEntry"), icon: Calendar, adminOnly: true },
     { title: "אישור דיווחים", url: createPageUrl("Approvals"), icon: CheckCircle, badge: pendingCount, adminOnly: true },
@@ -103,6 +103,9 @@ export default function Layout({ children }) {
             </Button>
           </div>
         </header>
+        <div className="bg-amber-100 border-b border-amber-300 text-amber-900 px-6 py-4 text-lg font-bold text-center">
+          השעון עבר למערכת הניהול — דיווח שעות נעשה רק דרך כפתור "שעות" במסך הנהג. כאן אפשר רק לצפות בשעות הישנות.
+        </div>
         <div className="flex-1 overflow-auto">{children}</div>
       </main>
     </div>
